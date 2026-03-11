@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nehemias ❤️ Xiomara</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow-x:hidden;
+}
+
+.contenedor{
+max-width:420px;
+margin:auto;
+padding:20px;
+}
+
+h1{
+font-size:32px;
+}
+
+.corazon{
+font-size:50px;
+animation:latir 1.2s infinite;
+}
+
+@keyframes latir{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.personajes{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+margin-top:10px;
+}
+
+.personajes img{
+width:65px;
+}
+
+.foto img{
+width:150px;
+border-radius:20px;
+border:4px solid white;
+box-shadow:0 8px 18px rgba(0,0,0,0.3);
+margin-top:10px;
+}
+
+#contador{
+margin-top:15px;
+font-size:17px;
+}
+
+button{
+margin-top:18px;
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+}
+
+.carta{
+display:none;
+background:white;
+color:#ff4d6d;
+padding:18px;
+border-radius:15px;
+margin-top:18px;
+}
+
+.final{
+display:none;
+margin-top:18px;
+font-size:20px;
+}
+
+.corazon-caida{
+position:fixed;
+top:-20px;
+font-size:20px;
+}
+
+#noBtn{
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Nehemias ❤️ Xiomara</h1>
+
+<div class="corazon">❤️</div>
+
+<p>Esta página es solo para vos ✨</p>
+
+<div class="personajes">
+<img src="hellokitty.png">
+❤️
+<img src="spiderman.png">
+</div>
+
+<div class="foto">
+<img src="foto.jpg">
+</div>
+
+<div id="contador"></div>
+
+<button onclick="abrirCarta()">Abrir carta 💌</button>
+
+<button onclick="musica()">🎵 Reproducir música</button>
+
+<audio id="musica">
+<source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="carta" id="carta">
+Xiomara, a pesar de todo siempre te elegiré a ti entre todas.
+Gracias por hacer mi vida más linda ❤️
+</div>
+
+<div class="final" id="final">
+Xiomara…<br><br>
+de todas las personas del mundo,<br>
+siempre te elegiría a vos.<br><br>
+Hoy, mañana y siempre.<br><br>
+Te amo ❤️<br><br>
+— Nehemias
+</div>
+
+<div id="pregunta" style="display:none; margin-top:20px;">
+<p style="font-size:20px;">
+¿Quieres seguir adelante a pesar de las dificultades?
+</p>
+
+<button onclick="respuestaSi()">Sí ❤️</button>
+<button id="noBtn">No</button>
+</div>
+
+<div id="respuesta" style="margin-top:20px; font-size:20px;"></div>
+
+<div id="corazonFinal" style="display:none; font-size:120px; margin-top:20px;">
+❤️
+</div>
+
+</div>
+
+<script>
+
+const inicio = new Date("January 26, 2026 00:00:00").getTime();
+
+function contador(){
+
+const ahora = new Date().getTime();
+const diferencia = ahora - inicio;
+
+const dias = Math.floor(diferencia/(1000*60*60*24));
+const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("contador").innerHTML =
+"💖 Juntos desde el 26/01/2026 💖<br>"+
+dias+" días "+horas+" horas "+minutos+" minutos "+segundos+" segundos";
+
+}
+
+setInterval(contador,1000);
+
+function abrirCarta(){
+
+document.getElementById("carta").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("final").style.display="block";
+},2000);
+
+setTimeout(()=>{
+document.getElementById("pregunta").style.display="block";
+},4000);
+
+}
+
+function musica(){
+document.getElementById("musica").play();
+}
+
+function respuestaSi(){
+
+document.getElementById("respuesta").innerHTML =
+"💖 Sabía que dirías que sí. Te amo Xiomara.";
+
+document.getElementById("corazonFinal").style.display="block";
+
+explosionCorazones();
+
+}
+
+function explosionCorazones(){
+
+for(let i=0;i<80;i++){
+
+const corazon=document.createElement("div");
+
+corazon.innerHTML="❤️";
+corazon.style.position="fixed";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.top=Math.random()*100+"vh";
+corazon.style.fontSize="25px";
+
+document.body.appendChild(corazon);
+
+}
+
+}
+
+function lluviaCorazones(){
+
+setInterval(()=>{
+
+const corazon=document.createElement("div");
+
+corazon.innerHTML="❤️";
+corazon.classList.add("corazon-caida");
+
+corazon.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(corazon);
+
+let pos=0;
+
+const bajar=setInterval(()=>{
+
+pos+=2;
+corazon.style.top=pos+"px";
+
+if(pos>window.innerHeight){
+corazon.remove();
+clearInterval(bajar);
+}
+
+},20);
+
+},1400);
+
+}
+
+lluviaCorazones();
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart", moverNo);
+noBtn.addEventListener("mouseover", moverNo);
+
+function moverNo(){
+
+const x = Math.random()*300-150;
+const y = Math.random()*200-100;
+
+noBtn.style.transform = "translate("+x+"px,"+y+"px)";
+
+}
+
+</script>
+
+</body>
+</html>
